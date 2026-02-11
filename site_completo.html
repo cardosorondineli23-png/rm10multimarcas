@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RM 10 Multi Marcas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6f9;color:#222}
+header{background:#111;color:#fff;padding:15px 30px;position:fixed;width:100%;top:0;z-index:1000}
+nav{display:flex;justify-content:space-between;align-items:center}
+nav ul{list-style:none;display:flex;gap:20px}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+nav a:hover{color:#00c2ff}
+.hero{height:100vh;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:20px}
+.hero h1{font-size:3rem}
+.hero p{margin-top:15px;font-size:1.2rem;max-width:600px}
+.btn{margin-top:25px;padding:12px 28px;background:#00c2ff;border:none;border-radius:30px;color:white;font-size:1rem;cursor:pointer;transition:.3s}
+.btn:hover{background:#009bd1}
+section{padding:80px 10%;margin-top:60px}
+.section-title{text-align:center;margin-bottom:50px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,.08);transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.portfolio img{width:100%;border-radius:12px}
+.contact form{display:flex;flex-direction:column;gap:15px;max-width:500px;margin:auto}
+input,textarea{padding:12px;border-radius:10px;border:1px solid #ccc}
+footer{background:#111;color:white;text-align:center;padding:25px;margin-top:40px}
+@media(max-width:768px){.hero h1{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<h2>RM 10 Multi Marcas</h2>
+<ul>
+<li><a href="#inicio">Início</a></li>
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#portfolio">Portfólio</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<h1>Roupas com estilo e entrega rápida</h1>
+<p>Venda de roupas multimarcas com entrega rápida direto na sua casa pelo WhatsApp.</p>
+<button class="btn" onclick="scrollToSection('contato')">Fale Comigo</button>
+</section>
+
+<section id="sobre">
+<div class="section-title"><h2>Sobre</h2></div>
+<p style="text-align:center;max-width:700px;margin:auto">Aqui você pode falar sobre você ou sua empresa. Conte sua história, experiência e o que faz você diferente da concorrência.</p>
+</section>
+
+<section id="servicos">
+<div class="section-title"><h2>Serviços</h2></div>
+<div class="cards">
+<div class="card"><h3>Venda de Roupas</h3><p>Peças masculinas e femininas multimarcas.</p></div>
+<div class="card"><h3>Entrega Rápida</h3><p>Entrega em domicílio na região.</p></div>
+<div class="card"><h3>Pedidos no WhatsApp</h3><p>Atendimento rápido e direto com o cliente.</p></div>
+</div>
+</section>
+
+<section id="portfolio" class="portfolio">
+<div class="section-title"><h2>Portfólio</h2></div>
+<div class="cards">
+<div class="card"><img src="https://picsum.photos/400/250?1"><p>Projeto 1</p></div>
+<div class="card"><img src="https://picsum.photos/400/250?2"><p>Projeto 2</p></div>
+<div class="card"><img src="https://picsum.photos/400/250?3"><p>Projeto 3</p></div>
+</div>
+</section>
+
+<section id="contato" class="contact">
+<div class="section-title"><h2>Contato</h2></div>
+<form onsubmit="enviar(event)">
+<input type="text" placeholder="Seu nome" required>
+<input type="email" placeholder="Seu email" required>
+<textarea rows="5" placeholder="Mensagem" required></textarea>
+<button class="btn" type="submit">Enviar</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 - RM 10 Multi Marcas | Todos os direitos reservados</p>
+</footer>
+
+<script>
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function enviar(e){e.preventDefault();window.open('https://wa.me/5521985570726?text=Olá,%20vim%20pelo%20site%20e%20quero%20ver%20as%20roupas!','_blank')}
+</script>
+
+<!-- Catalogo -->
+<section id="promocoes">
+<div class="section-title"><h2>Promoções</h2></div>
+<div class="cards">
+<div class="card"><h3>🔥 Oferta da Semana</h3><p>Camisetas a partir de R$ 39,90</p></div>
+<div class="card"><h3>💥 Combo</h3><p>2 Bermudas por R$ 140</p></div>
+</div>
+</section>
+
+<section id="catalogo">
+<div class="section-title"><h2>Catálogo</h2></div>
+<div class="cards">
+<div class="card"><img src="img/camiseta.jpg"><h3>Camiseta Premium</h3><p>R$ 49,90</p>
+<select id="tam1"><option>P</option><option>M</option><option>G</option><option>GG</option></select>
+<select id="cor1"><option>Preto</option><option>Azul</option><option>Branco</option></select>
+<button class="btn" onclick="addCarrinho('Camiseta Premium',49.9,'tam1','cor1')">Adicionar</button></div>
+
+<div class="card"><img src="img/bermuda.jpg"><h3>Bermuda Jeans</h3><p>R$ 79,90</p>
+<select id="tam2"><option>P</option><option>M</option><option>G</option><option>GG</option></select>
+<select id="cor2"><option>Azul</option><option>Preto</option></select>
+<button class="btn" onclick="addCarrinho('Bermuda Jeans',79.9,'tam2','cor2')">Adicionar</button></div>
+
+<div class="card"><img src="img/vestido.jpg"><h3>Vestido Casual</h3><p>R$ 89,90</p>
+<select id="tam3"><option>P</option><option>M</option><option>G</option></select>
+<select id="cor3"><option>Preto</option><option>Vermelho</option><option>Azul</option></select>
+<button class="btn" onclick="addCarrinho('Vestido Casual',89.9,'tam3','cor3')">Adicionar</button></div>
+</div>
+</section>
+
+<!-- Carrinho -->
+<div id="carrinhoBox" style="position:fixed;right:20px;bottom:90px;background:white;padding:15px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.2);display:none;width:260px;max-height:300px;overflow:auto">
+<h3>Seu Pedido</h3>
+<ul id="lista"></ul>
+<strong id="total">Total: R$ 0</strong><br><br>
+<button class="btn" onclick="finalizar()">Finalizar no WhatsApp</button>
+</div>
+
+<!-- Botão WhatsApp -->
+<a href="#" onclick="toggleCarrinho()" style="position:fixed;right:20px;bottom:20px;background:#00c2ff;color:white;padding:18px;border-radius:50%;font-size:22px;text-decoration:none">🛒</a>
+
+<script>
+let carrinho=[];
+function addCarrinho(nome,preco,tamId,corId){
+let tamanho=document.getElementById(tamId).value;
+let cor=document.getElementById(corId).value;
+carrinho.push({nome,preco,tamanho,cor});render()}
+function render(){
+let lista=document.getElementById('lista');
+lista.innerHTML='';
+let total=0;
+carrinho.forEach(i=>{lista.innerHTML+=`<li>${i.nome} (${i.tamanho}/${i.cor}) - R$ ${i.preco.toFixed(2)}</li>`;total+=i.preco});
+document.getElementById('total').innerText='Total: R$ '+total.toFixed(2);
+document.getElementById('carrinhoBox').style.display='block';
+}
+function toggleCarrinho(){let box=document.getElementById('carrinhoBox');box.style.display=box.style.display=='block'?'none':'block';}
+function finalizar(){
+let texto='Olá, quero pedir:%0A';
+carrinho.forEach(i=>texto+=`- ${i.nome} (${i.tamanho}/${i.cor}) R$ ${i.preco.toFixed(2)}%0A`);
+window.open('https://wa.me/5521985570726?text='+texto,'_blank');
+} R$ ${i.preco.toFixed(2)}%0A`);
+window.open('https://wa.me/5521985570726?text='+texto,'_blank');
+}
+</script>
+</body>
+</html>
